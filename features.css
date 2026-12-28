@@ -1,0 +1,26 @@
+.featurePage,.calc,.editClass,.request{overflow-wrap:anywhere}
+.featurePage{display:grid;gap:13px}.featurePage section{padding:18px}
+.featurePage form,.editClass,.calc{font-size:14px}
+.featurePage input,.featurePage select,.calc select,.editClass input,.editClass select{width:100%;min-width:0;padding:11px;border:1px solid var(--line);background:white;border-radius:10px;font:inherit;margin:10px 0;color:var(--ink)}
+.calc select{margin:15px 0 0}.calc{margin-bottom:16px}
+.calc input[type=range]{width:100%;margin:10px 0;accent-color:var(--red)}
+.projection{background:#fff2f0;border-radius:12px;margin:14px 0;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:5px}
+.projection b{display:block;font-size:22px;letter-spacing:-.8px;margin-top:5px}.projection span{color:var(--red)}
+.step,.pair,.hostAction,.messLink,.dateLine,.meal,.saveMeal,.iconTile,.meal>span,.campusLink{display:flex;align-items:center}
+.step{gap:12px;margin:7px 0}.step span{flex:1}.step b{min-width:20px;text-align:center}.step button,.dateLine button:first-child,.dateLine button:last-child{background:#f6f6f8;width:36px;height:36px;border-radius:10px;justify-content:center}.step button:disabled{opacity:.4}
+.advice{background:#ebf8f1;color:#176548;padding:13px;line-height:1.45;font-weight:550;border-radius:10px;margin:14px 0 10px}.risk{color:#a02a22;background:#fff0ee}
+.pair{gap:10px;margin-top:6px}.pair>*{flex:1;min-width:0}.hostAction,.messLink,.campusLink{background:white;border:1px solid var(--line);padding:16px;border-radius:14px;font-weight:600}
+.hostAction{flex-direction:column;justify-content:center;font-size:13px}.hostAction svg,.messLink svg:first-child,.campusLink svg:first-child{color:#c92529}
+.hostAction[aria-pressed=true]{background:#fff3f2;border-color:#f3b9b7}.messLink svg:last-child,.campusLink svg:last-child{margin-left:auto;width:15px;color:var(--muted)}
+.hostCard{background:linear-gradient(115deg,#fff9f8,#ffecea);border-color:#f5ddda}.hostCard h2{font-size:22px;margin:14px 0 4px}.hostCard .good{margin:0}.iconTile,.meal>span{width:40px;height:40px;justify-content:center;border-radius:12px;color:#c02025;background:white;flex:none}
+.request{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.request small{margin-top:4px}.request p,.meal p{font-size:14px;line-height:1.45;margin:8px 0}
+.dateLine{justify-content:space-between;font-weight:600}.dateLine button{min-height:36px}
+.featurePage .meal{align-items:flex-start;gap:12px;padding:16px 12px 13px 16px}.meal strong{font-size:16px}.meal small{margin-top:3px}.meal p{margin-bottom:0}.meal button{padding:7px;color:#939398}
+.meal .m0{background:#fff3df;color:#a96210}.meal .m1{background:#ffefed;color:#c1282d}.meal .m2{background:#e7f5ed;color:#23805c}.meal .m3{background:#eeeaff;color:#6951ac}
+.meal button[aria-pressed=true],.saveMeal[aria-pressed=true]{color:var(--red)}.meal .badge{margin-left:5px}
+.saveMeal{font-weight:600;font-size:13px;padding:9px;background:#ffffffbe;border-radius:12px}
+.campusLinks{margin-top:12px}.campusLink{font-size:13px;padding:13px 10px;gap:7px}.campusLink svg{width:17px}
+.remove{color:#be1c23;margin:14px auto 0;padding:7px}.schedule .classRow{overflow-wrap:anywhere}.schedule .flex{min-width:0}
+.planTools{margin:0 0 15px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.planTools button{font-size:13px;font-weight:600;padding:11px 14px;border-radius:11px;background:white;border:1px solid var(--line)}
+.planTools button:first-child{background:#d51c24;color:white;border-color:transparent}
+@media(max-width:370px){.campusLink{font-size:12px;padding-inline:7px}.campusLink svg:last-child{display:none}.projection b{font-size:18px}.projection{padding:10px}.hostAction{padding-inline:6px}}

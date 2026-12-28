@@ -1,0 +1,20 @@
+name: iOS device build
+on:
+  push:
+    paths: ['ios/**', 'docs/index.html', '.github/workflows/ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash ios/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Thapar-iOS
+          path: build/ios/Thapar-1.0.0-unsigned.ipa

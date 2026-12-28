@@ -1,0 +1,11 @@
+node_modules
+.vite/
+dist/
+build/
+*.p12
+*.jks
+*.keystore
+*.apk
+*.ipa
+.env*
+.DS_Store

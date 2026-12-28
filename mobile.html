@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Thapar · Mobile preview</title><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="icon" href="./thapar.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 47% 35%,#fffdfa,#f1edec 75%);height:100dvh;display:grid;place-items:center;overflow:hidden;font:600 15px -apple-system,BlinkMacSystemFont,sans-serif}
+.device{width:418px;height:878px;padding:10px;background:#111113;border:3px solid #575555;border-radius:64px;position:absolute;box-shadow:0 35px 65px #44292930,0 6px 12px #33202029,inset 0 0 0 1px #aaa;transform:scale(var(--scale,1))}
+.screen{background:white;border-radius:51px;overflow:hidden;height:100%;position:relative}
+.status{height:48px;display:flex;align-items:center;justify-content:space-between;padding:4px 29px 0 40px}
+.status i{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:116px;height:31px;background:#090909;border-radius:25px}
+iframe{border:0;width:100%;height:calc(100% - 48px);display:block}
+.screen:after{content:'';position:absolute;bottom:6px;left:33%;width:34%;height:5px;background:#161617;border-radius:9px;pointer-events:none}
+@media(max-width:500px){.device,.screen{width:100%;height:100%;border:0;border-radius:0;padding:0;box-shadow:none;transform:none}.status,.screen:after{display:none}iframe{height:100%}}
+</style></head><body>
+<div class="device"><div class="screen"><div class="status" aria-hidden="true"><time>9:41</time><i></i><svg width="74" height="16" viewBox="0 0 74 16"><path d="M1 14V10h3v4zm5 0V8h3v6zm5 0V5h3v9zm5 0V2h3v12z"/><path d="M24 6q8-8 16 0M27 9q5-5 10 0M30 12q2-2 4 0" fill="none" stroke="black" stroke-width="2.4"/><rect x="46" y="2" width="24" height="12" rx="4" fill="none" stroke="#777"/><rect x="48" y="4" width="20" height="8" rx="2"/><path d="M72 6q3 2 0 4"/></svg></div><iframe title="Thapar mobile app" src="./?mobile"></iframe></div></div>
+<script>
+if(["#attendance","#hostel","#mess","#schedule"].includes(location.hash)&& !document.querySelector("iframe").hasAttribute("srcdoc"))document.querySelector("iframe").src="./?mobile"+location.hash;
+function fit(){document.body.style.setProperty('--scale',Math.min(1,(innerHeight-32)/878,(innerWidth-26)/418))}
+fit();addEventListener('resize',fit)
+function clock(){document.querySelector('time').textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).split(' ')[0]}
+clock();setInterval(clock,15000)
+</script></body></html>

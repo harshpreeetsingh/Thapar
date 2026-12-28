@@ -12,6 +12,6 @@ Plan a timetable, project attendance, manage tasks, draft hostel requests and sa
 
 ## Development
 
-Use Node 22 or newer. Run `npm ci` and `npm run dev`. Visit `/mobile.html` for the phone simulator. With Chrome installed and the local server running on port 1421, run `npm test` on a Monday–Friday demo schedule.
+Use Node 22 or newer. Run `npm ci` and `npm run dev`. Visit `/mobile.html` for the phone simulator. With Chrome installed and the local server running on port 1421, run `npm test`.
 
-Run `npm run build` to build the web app and copy the contents of dist into docs for GitHub Pages. Run `bash ios/build.sh` with Xcode on macOS to create the unsigned iOS archive from docs. Android uses JDK 17, Android SDK 34 and a private signing keystore.
+Run `npm run build` to build the web app and copy the contents of dist into docs for GitHub Pages. Run `bash ios/build.sh` with Xcode on macOS to create the unsigned iOS archive from docs. Android uses JDK 17, Android SDK 34 and a private signing keystore. Export ANDROID_HOME, THAPAR_KEYSTORE and THAPAR_PASS, then run `bash android/build.sh`. Keep keys outside Git.

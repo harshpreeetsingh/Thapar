@@ -1,3 +1,9 @@
 import {defineConfig} from 'vite'
 import {viteSingleFile} from 'vite-plugin-singlefile'
-export default defineConfig({plugins:[viteSingleFile()],base:'./'})
+
+export default defineConfig({
+  plugins:[viteSingleFile()],
+  base:'./',
+  esbuild:{jsx:'automatic'},
+  server:{host:true,port:1421,strictPort:true}
+})

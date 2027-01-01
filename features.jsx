@@ -1,9 +1,9 @@
 import React,{useState} from 'react'
-import {Building2,Utensils,ChevronRight,Heart,Coffee,Sun,Moon,Sunset,Check,Minus,Plus,Wrench,CalendarDays,DoorOpen,ChevronLeft} from 'lucide-react'
+import {Building2,Utensils,ChevronRight,Heart,Coffee,Sun,Moon,Sunset,Check,Minus,Plus,Wrench,CalendarDays,ChevronLeft} from 'lucide-react'
 import './features.css'
 export function Calculator({courses,initial=0}){
  const [idx,pick]=useState(initial),[target,set]=useState(75),[attend,add]=useState(0),[miss,skip]=useState(0)
- const [name,code,,,a,b]=courses[idx]
+ const [,code,,,a,b]=courses[idx]
  const x=a+attend,y=b+attend+miss
  const margin=100*x-target*y
  const spare=Math.floor(margin/target),need=Math.ceil(-margin/(100-target))

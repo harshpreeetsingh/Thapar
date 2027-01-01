@@ -1,0 +1,37 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - name: Confirm GitHub Pages output is current
+        run: git diff --exit-code -- docs
+      - name: Install Chrome for UI tests
+        run: npx playwright install --with-deps chrome
+      - name: Run feature tests
+        run: |
+          npm run dev -- --host 127.0.0.1 --port 1421 &
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:1421/ >/dev/null; then
+              npm test
+              exit $?
+            fi
+            sleep 1
+          done
+          echo "Dev server did not start"
+          exit 1

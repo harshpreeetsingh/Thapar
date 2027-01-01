@@ -1,4 +1,4 @@
-const version='thapar-1.0.0'
+const version='thapar-1.0.1'
 const files=['./','./index.html','./site.webmanifest','./thapar.png']
 self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(cache=>cache.addAll(files)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(names=>Promise.all(names.filter(n=>n.startsWith('thapar-')&&n!==version).map(n=>caches.delete(n)))).then(()=>self.clients.claim())))
